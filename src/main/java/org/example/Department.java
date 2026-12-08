@@ -23,4 +23,15 @@ public class Department {
         return true;
     }
 
+    public Department(String departmentName) {
+        if (!isDepartmentNameValid(departmentName)) {
+            this.departmentId = null;
+            this.departmentName = null;
+        } else {
+            this.departmentId = String.format("D%02d", nextId );
+            nextId++;
+            this.departmentName = departmentName;
+        }
+
+    }
 }
