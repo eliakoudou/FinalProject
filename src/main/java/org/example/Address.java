@@ -21,9 +21,17 @@ public class Address {
         AB,BC,MB,NB,NL,NS,ON,PE,QC,SK
     }
 
-//    public Address(int streetNo, String street, String city, Province province, String postalCode) {
-//        this.street = street;
-//    }
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+        this.street = null;
+        this.streetNo = 0;
+        this.city = null;
+        this.province = null;
+        this.postalCode = null;
+
+        if (isPostalCodeValid(postalCode)) {
+            this.postalCode = postalCode.toUpperCase();
+        }
+    }
 
     /**
      * Returns true if a postal code is valid, false if it is not valid
