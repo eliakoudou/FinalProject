@@ -30,7 +30,7 @@ public class Address {
      * @param postalCode: the string of a postal code
      * @return true if a postal code is valid, false if it is not valid
      */
-    static boolean isPostalCodeValid(String postalCode) {
+    public static boolean isPostalCodeValid(String postalCode) {
         if (postalCode.length() != 6) {
             return false;
         }
