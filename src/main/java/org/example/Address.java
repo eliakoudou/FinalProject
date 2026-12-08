@@ -21,5 +21,33 @@ public class Address {
         AB,BC,MB,NB,NL,NS,ON,PE,QC,SK
     }
 
+//    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+//        this.street = street;
+//    }
+
+    /**
+     * Returns true if a postal code is valid, false if it is not valid
+     * @param postalCode: the string of a postal code
+     * @return true if a postal code is valid, false if it is not valid
+     */
+    static boolean isPostalCodeValid(String postalCode) {
+        if (postalCode.length() != 6) {
+            return false;
+        }
+
+        for (int i = 0; i < postalCode.length(); i++) {
+            char value = postalCode.charAt(i);
+            if (i % 2 == 0) {
+                if (!Character.isLetter(value)) {
+                    return false;
+                }
+            } else {
+                if ((!Character.isDigit(value))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 
 }
