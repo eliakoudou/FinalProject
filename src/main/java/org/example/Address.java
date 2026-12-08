@@ -42,7 +42,7 @@ public class Address {
                     return false;
                 }
             } else {
-                if ((!Character.isDigit(value))) {
+                if (!Character.isDigit(value)) {
                     return false;
                 }
             }
