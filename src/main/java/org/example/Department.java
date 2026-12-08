@@ -9,9 +9,9 @@ public class Department {
     private static int nextId= 0;
 
     /**
-     * Checks
-     * @param departmentName
-     * @return
+     * Checks if the department is valid or not
+     * @param departmentName: The department name
+     * @return true if the department is valid, false otherwise
      */
     public static boolean isDepartmentNameValid(String departmentName) {
         for (int i = 0; i < departmentName.length(); i++) {
