@@ -34,7 +34,7 @@ public class Address {
     }
 
     /**
-     * Returns true if a postal code is valid, false if it is not valid
+     * Checks if a postal code is valid or not
      * @param postalCode: the string of a postal code
      * @return true if a postal code is valid, false if it is not valid
      */
