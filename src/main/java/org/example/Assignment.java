@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Assignment {
     private String assignmentId;
@@ -42,7 +43,18 @@ public class Assignment {
         return (double) sum / count;
     }
 
-    public void generateRandomsScore() {
-        
+    public void generateRandomScore() {
+        Random random = new Random();
+        int num = random.nextInt(0, 11);
+        int score = switch (num) {
+            case 0 -> random.nextInt(0, 60);
+            case 1, 2 -> random.nextInt(60, 70);
+            case 3, 4 -> random.nextInt(70, 80);
+            case 5, 6, 7, 8 -> random.nextInt(80, 90);
+            case 9, 10 -> random.nextInt(90, 101);
+            default -> -1;
+
+        };
     }
 }
+
