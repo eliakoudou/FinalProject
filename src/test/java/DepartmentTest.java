@@ -29,6 +29,4 @@ public class DepartmentTest {
 
         Assertions.assertEquals(expected, result);
     }
-
-
 }
