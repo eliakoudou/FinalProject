@@ -12,7 +12,7 @@ import java.lang.foreign.ValueLayout;
 @Getter
 public class Department {
     private String departmentId;
-    @Setter String departmentName;
+    @Setter private String departmentName;
 
     private static int nextId= 0;
 
