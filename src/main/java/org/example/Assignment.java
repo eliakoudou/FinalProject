@@ -1,13 +1,17 @@
 package org.example;
 
+import lombok.ToString;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@ToString
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
     private double weight;
+    @ToString.Exclude
     private List<Integer> scores;
 
     private static int nextId = 0;
