@@ -1,11 +1,12 @@
 package org.example;
 
+import lombok.Getter;
 import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+@Getter
 @ToString
 public class Assignment {
     private String assignmentId;
