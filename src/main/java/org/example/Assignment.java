@@ -19,4 +19,30 @@ public class Assignment {
         this.scores = new ArrayList<>();
     }
 
+    /**
+     * Calculates the average score of an assignment
+     *
+     * @return the average score of an assignment
+     */
+    public double calcAssignmentAvg() {
+        int sum = 0;
+        int count = 0;
+
+        for (Integer score : scores) {
+            if (score == null) {
+                continue;
+            }
+            sum += score;
+            count++;
+        }
+
+        if (count == 0) {
+            return 0;
+        }
+        return (double) sum / count;
+    }
+
+    public void generateRandomsScore() {
+        
+    }
 }
