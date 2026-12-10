@@ -1,11 +1,16 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 @Getter
+@Setter
+@EqualsAndHashCode
 
 public class Course {
     private static final int nextId = 0;
@@ -15,7 +20,7 @@ public class Course {
     private Department department;
     private List<Assignment> assignments;
     private List<Student> registeredStudent;
-    private List<Course> finalScores;
+    private List<Integer> finalScores;
 
 
     public Course(String courseName, double credits, Department department) {
@@ -95,7 +100,23 @@ public class Course {
             result[i] = (int) Math.round(sum);
         }
         return result;
+    }
 
+    /**
+     * Generates random scores for each assignment and student, and calculates the final score for each student.
+     */
+    void generateScores() {
+        Random random = new Random();
+        int sum = 0;
+        int count = 0;
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+        for (int i = 0; i < averages.length; i++) {
+            finalScores.set(i, averages[i]);
+        }
     }
 
 
