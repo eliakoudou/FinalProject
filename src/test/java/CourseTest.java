@@ -20,4 +20,5 @@ public class CourseTest {
         Assertions.assertEquals(1, course.getAssignments().get(1).getScores().size());
         Assertions.assertEquals(1, course.getFinalScores().size());
     }
+
 }
