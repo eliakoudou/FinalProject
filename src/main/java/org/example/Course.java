@@ -11,6 +11,10 @@ public class Course {
     List<Student> registeredStudents;
     private static int nextId = 0;
 
+    /**
+     * Checks if the sum of the weights of all assignments are valid
+     * @return true if they are valid, false if not
+     */
     public boolean isAssignmentWeightValid() {
         double sum = 0;
 
