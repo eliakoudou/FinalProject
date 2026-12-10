@@ -52,6 +52,13 @@ public class Course {
         finalScores.add(null);
         return true;
     }
+
+    /**
+     * Adds a new assignment to the course
+     * @param assignmentName: the name of the assignment
+     * @param weight: the weight of the assignment
+     * @return true, in all cases
+     */
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(assignmentName, weight);
 
