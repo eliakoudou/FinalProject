@@ -10,4 +10,15 @@ public class Course {
     private List<Assignment> assignments;
     List<Student> registeredStudents;
     private static int nextId = 0;
+
+    public boolean isAssignmentWeightValid() {
+        double sum = 0;
+
+        for (Assignment assignment : assignments) {
+            double weight = assignment.getWeight();
+            sum = weight + sum;
+        }
+        return Math.abs(sum - 100) < 0.001;
+    }
+
 }
