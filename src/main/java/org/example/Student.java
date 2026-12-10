@@ -15,7 +15,7 @@ public class Student {
     public enum Gender{
         MALE, FEMALE;
     }
-    
+
     public Student(String studentName, Address address, Gender gender, Department department) {
         this.address = address;
         this.gender = gender;

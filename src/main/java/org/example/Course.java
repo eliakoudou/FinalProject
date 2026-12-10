@@ -1,7 +1,10 @@
 package org.example;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
+@Getter
 
 public class Course {
     private static final int nextId = 0;
@@ -12,6 +15,7 @@ public class Course {
     private List<Assignment> assignments;
     private List<Student> registeredStudent;
     private List<Course> finalScores;
+
 
     public Course(String courseName, double credits, Department department) {
         this.courseName = courseName;
@@ -48,4 +52,16 @@ public class Course {
         finalScores.add(null);
         return true;
     }
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudent.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignments.add(assignment);
+        return true;
+    }
+
+
 }
