@@ -8,7 +8,7 @@ public class Course {
     private double credits;
     private Department department;
     private List<Assignment> assignments;
-    List<Student> registeredStudents;
+    private List<Student> registeredStudents;
     private static int nextId = 0;
 
     /**
