@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Course {
@@ -12,6 +13,14 @@ public class Course {
     private List<Student> registeredStudent;
     private List<Course> finalScores;
 
+    public Course(String courseName, double credits, Department department) {
+        this.courseName = courseName;
+        this.credits = credits;
+        this.department = department;
+        this.assignments = new ArrayList<>();
+        this.registeredStudent = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
+    }
 
     /**
      * Checks if the sum of the weights of all assignments are valid
