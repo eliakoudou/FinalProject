@@ -14,8 +14,8 @@ import java.util.Random;
 
 public class Course {
     private static int nextId = 0;
-int i = 0;
-Assignment assignment
+    int i = 0;
+
     private String courseId;
     private String courseName;
     private double credits;
@@ -23,20 +23,6 @@ Assignment assignment
     private List<Assignment> assignments;
     private List<Student> registeredStudents;
     private List<Integer> finalScores;
-
-    {
-        System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
-        for (Assignment assignment : assignments) {
-            Integer score = assignment.getScores().get(i);
-            System.out.printf("%15s", score == null ? "-" : score);
-        }
-        Integer finalScore = finalScores.get(i);
-        System.out.printf("%15s%n", finalScore == null ? "-" : finalScore);
-    }
-
-    {
-        System.out.printf("%15.0f", assignment.calcAssignmentAvg());
-    }
 
     public Course(String courseName, double credits, Department department, String courseId) {
         this.courseName = courseName;
@@ -78,7 +64,6 @@ Assignment assignment
         finalScores.add(null);
         return true;
     }
-        for(
 
     /**
      * Adds a new assignment to the course
@@ -96,7 +81,7 @@ Assignment assignment
 
         assignments.add(assignment);
         return true;
-    } i<registeredStudents.size();i++)
+    }
 
     /**
      * Calculates the average of the weighted average score of a student
@@ -150,7 +135,7 @@ Assignment assignment
             String name = assignment.getAssignmentName();
             System.out.printf("%15s", name);
         }
-            System.out.printf("%15s\n", "Final Score");
+        System.out.printf("%15s\n", "Final Score");
         for (int i = 0; i < registeredStudents.size(); i++) {
             System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
             for (Assignment assignment : assignments) {
@@ -166,5 +151,13 @@ Assignment assignment
         System.out.println();
     }
 
+    /**
+     * Converts a course to a simple string with only the courseId, courseName, credits, and departmentName.
+     * @return a string simple string with only the courseId, courseName, credits, and departmentName.
+     */
+    public String toSimplifiedString() {
+        return String.format("%s, %s, %.1f, %s", courseId, courseName, credits, department == null ? "-" : department.getDepartmentName());
+    }
 
-                                                                                                                                       }
+
+}
