@@ -13,23 +13,40 @@ import java.util.Random;
 @EqualsAndHashCode
 
 public class Course {
-    private static final int nextId = 0;
+    private static int nextId = 0;
+int i = 0;
+Assignment assignment
     private String courseId;
     private String courseName;
     private double credits;
     private Department department;
     private List<Assignment> assignments;
-    private List<Student> registeredStudent;
+    private List<Student> registeredStudents;
     private List<Integer> finalScores;
 
+    {
+        System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
+        for (Assignment assignment : assignments) {
+            Integer score = assignment.getScores().get(i);
+            System.out.printf("%15s", score == null ? "-" : score);
+        }
+        Integer finalScore = finalScores.get(i);
+        System.out.printf("%15s%n", finalScore == null ? "-" : finalScore);
+    }
 
-    public Course(String courseName, double credits, Department department) {
+    {
+        System.out.printf("%15.0f", assignment.calcAssignmentAvg());
+    }
+
+    public Course(String courseName, double credits, Department department, String courseId) {
         this.courseName = courseName;
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
-        this.registeredStudent = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
         this.finalScores = new ArrayList<>();
+        this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId);
+        nextId++;
     }
 
     /**
@@ -49,7 +66,7 @@ public class Course {
     }
 
     public boolean registerStudent(Student student) {
-        if (registeredStudent.contains(student)) {
+        if (registeredStudents.contains(student)) {
             return false;
         }
 
@@ -57,10 +74,11 @@ public class Course {
             assignment.getScores().add(null);
         }
 
-        registeredStudent.add(student);
+        registeredStudents.add(student);
         finalScores.add(null);
         return true;
     }
+        for(
 
     /**
      * Adds a new assignment to the course
@@ -72,22 +90,23 @@ public class Course {
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(assignmentName, weight);
 
-        for (int i = 0; i < registeredStudent.size(); i++) {
+        for (int i = 0; i < registeredStudents.size(); i++) {
             assignment.getScores().add(null);
         }
 
         assignments.add(assignment);
         return true;
-    }
+    } i<registeredStudents.size();i++)
 
     /**
      * Calculates the average of the weighted average score of a student
+     *
      * @return an int array of the averages
      */
     public int[] calcStudentsAverage() {
-        int[] result = new int[registeredStudent.size()];
+        int[] result = new int[registeredStudents.size()];
 
-        for (int i = 0; i < registeredStudent.size(); i++) {
+        for (int i = 0; i < registeredStudents.size(); i++) {
             double sum = 0;
             for (Assignment assignment : assignments) {
                 Integer score = assignment.getScores().get(i);
@@ -101,6 +120,7 @@ public class Course {
         }
         return result;
     }
+
 
     /**
      * Generates random scores for each assignment and student, and calculates the final score for each student.
@@ -119,5 +139,32 @@ public class Course {
         }
     }
 
+    /**
+     * Displays the score of a course in a table, with the assignment averages and weighted average
+     */
+    public void displayScores() {
+        System.out.printf("Course: %s(%s)\n", courseName, courseId);
+        System.out.printf("%-20s", "");
 
-}
+        for (Assignment assignment : assignments) {
+            String name = assignment.getAssignmentName();
+            System.out.printf("%15s", name);
+        }
+            System.out.printf("%15s\n", "Final Score");
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
+            for (Assignment assignment : assignments) {
+                System.out.printf("%d", assignment.getScores().get(i));
+            }
+            Integer finalScore = finalScores.get(i);
+            System.out.printf("%15s%n", finalScore == null ? "-" : finalScore);
+        }
+        System.out.printf("%-20s", "Average");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15.0f", assignment.calcAssignmentAvg());
+        }
+        System.out.println();
+    }
+
+
+                                                                                                                                       }

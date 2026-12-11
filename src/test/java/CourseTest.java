@@ -2,12 +2,10 @@ import org.example.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import static org.example.Student.Gender.FEMALE;
-
 public class CourseTest {
     @Test
     void registerStudent_addsEverywhere() {
-        Course course = new Course("Math", 2.1, new Department("music") );
+        Course course = new Course("Math", 2.1, new Department("music"), "2" );
         Assignment assignment = new Assignment("Exam 01", 2.3);
         course.addAssignment("Exam01", 40);
         course.addAssignment("Exam02", 60);
@@ -15,7 +13,7 @@ public class CourseTest {
         boolean result = course.registerStudent(student);
 
         Assertions.assertTrue(result);
-        Assertions.assertTrue(course.getRegisteredStudent().contains(student));
+        Assertions.assertTrue(course.getRegisteredStudents().contains(student));
         Assertions.assertEquals(1, course.getAssignments().get(0).getScores().size());
         Assertions.assertEquals(1, course.getAssignments().get(1).getScores().size());
         Assertions.assertEquals(1, course.getFinalScores().size());

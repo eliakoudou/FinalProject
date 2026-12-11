@@ -22,8 +22,8 @@ public class Address {
     }
 
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
-        this.street = null;
         this.streetNo = 0;
+        this.street = null;
         this.city = null;
         this.province = null;
         this.postalCode = null;

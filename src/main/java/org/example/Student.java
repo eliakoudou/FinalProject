@@ -1,8 +1,10 @@
 package org.example;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
-
+@Getter
 public class Student {
     private String studentId;
     private String studentName;
