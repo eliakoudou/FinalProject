@@ -1,6 +1,7 @@
 package org.example;
 
 import lombok.Getter;
+import org.example.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,12 +19,15 @@ public class Student {
         MALE, FEMALE;
     }
 
-    public Student(String studentName, Address address, Gender gender, Department department) {
+    public Student(String studentName,Gender gender, Address address, Department department, int nextId) {
         this.address = address;
         this.gender = gender;
         this.registeredCourses = new ArrayList<>();
         this.department = department;
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
+
+        this.studentId = String.format("S%06d", nextId);
+        nextId++;
     }
     /**
      * Converts a course to a simple string with only the courseId, courseName, credits, and departmentName.
