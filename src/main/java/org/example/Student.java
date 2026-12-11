@@ -33,6 +33,10 @@ public class Student {
         return String.format("%s, %s, %.1f, %s", studentId, studentName, department == null ? "-" : department.getDepartmentName());
     }
 
+    /**
+     * Converts  a student to a string that contains the studentId, the studentName, the gender, the address and the department, and the registeredCourses
+     * @return a string that contains the studentId, the studentName, the gender, the address and the department, and the registeredCourses
+     */
     public String toString() {
         String result = "";
         result += toSimplifiedString() + "\n";
@@ -43,12 +47,12 @@ public class Student {
         result += "Courses: \n";
 
         for (Course course : registeredCourses) {
-            String registeredStudentInfo= course.getCourseId() + " " + course.getCourseName() + " " + department.getDepartmentName();
+            String courseInfo = course.getCourseId() + " " + course.getCourseName() + " " + course.getDepartment();
 
-            result = result + registeredStudentInfo + "\n";
+            result = result + courseInfo + "\n";
         }
+
         return result;
     }
+}
 
-}
-}
