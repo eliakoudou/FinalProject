@@ -159,5 +159,21 @@ public class Course {
         return String.format("%s, %s, %.1f, %s", courseId, courseName, credits, department == null ? "-" : department.getDepartmentName());
     }
 
+    public String toString() {
+        String result = "";
+        result += toSimplifiedString() + "\n";
+
+        result += "Assignments:" + assignments + "\n";
+
+        result += "Students: \n";
+
+        for (Student student : registeredStudents) {
+            String registeredStudentInfo = student.toSimplifiedString();
+
+            result = result + registeredStudentInfo + "\n";
+        }
+        result += "Assignment weights valid: " + isAssignmentWeightValid();
+        return result;
+    }
 
 }

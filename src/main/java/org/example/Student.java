@@ -32,4 +32,23 @@ public class Student {
     public String toSimplifiedString() {
         return String.format("%s, %s, %.1f, %s", studentId, studentName, department == null ? "-" : department.getDepartmentName());
     }
+
+    public String toString() {
+        String result = "";
+        result += toSimplifiedString() + "\n";
+
+        result += "Gender: " + gender + "\n";
+        result += "Address " + address+ "\n";
+
+        result += "Courses: \n";
+
+        for (Course course : registeredCourses) {
+            String registeredStudentInfo= course.getCourseId() + " " + course.getCourseName() + " " + department.getDepartmentName();
+
+            result = result + registeredStudentInfo + "\n";
+        }
+        return result;
+    }
+
+}
 }
