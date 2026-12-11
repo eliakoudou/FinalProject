@@ -19,7 +19,19 @@ public class Student {
         MALE, FEMALE;
     }
 
-    public Student(String studentName,Gender gender, Address address, Department department, int nextId) {
+    public boolean registerCourse(Course course) {
+        if (registeredCourses.contains(course)) {
+            return false;
+        }
+        registeredCourses.add(course);
+        course.registerStudent(this);
+
+        return true;
+    }
+
+    
+
+    public Student(String studentName,Gender gender, Address address, Department department) {
         this.address = address;
         this.gender = gender;
         this.registeredCourses = new ArrayList<>();
