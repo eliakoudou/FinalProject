@@ -4,6 +4,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.example.util.Util;
 
 @ToString
 @Getter
@@ -14,27 +15,28 @@ public class Address {
     private int streetNo;
     private String street;
     private String city;
-    public Province province;
+    private Province province;
     private String postalCode;
 
-    public enum Province {
-        AB,BC,MB,NB,NL,NS,ON,PE,QC,SK
-    }
-
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
-        this.streetNo = 0;
-        this.street = null;
-        this.city = null;
-        this.province = null;
-        this.postalCode = null;
-
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+        } else {
+            this.streetNo = 0;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
         }
     }
 
     /**
      * Checks if a postal code is valid or not
+     *
      * @param postalCode: the string of a postal code
      * @return true if a postal code is valid, false if it is not valid
      */
@@ -62,5 +64,9 @@ public class Address {
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();
         }
+    }
+
+    public enum Province {
+        AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
     }
 }
