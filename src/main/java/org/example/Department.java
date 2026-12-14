@@ -2,20 +2,27 @@ package org.example;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.ToString;
 import org.example.util.Util;
-
-import java.lang.foreign.ValueLayout;
 
 @ToString
 @EqualsAndHashCode
 @Getter
 public class Department {
+    private static int nextId = 0;
     private String departmentId;
     private String departmentName;
 
-    private static int nextId = 0;
+    public Department(String departmentName) {
+        if (!isDepartmentNameValid(departmentName)) {
+            this.departmentId = null;
+            this.departmentName = null;
+        } else {
+            this.departmentId = String.format("D%02d", nextId);
+            nextId++;
+            this.departmentName = Util.toTitleCase(departmentName);
+        }
+    }
 
     /**
      * Checks if the department is valid or not
@@ -31,17 +38,6 @@ public class Department {
             }
         }
         return true;
-    }
-
-    public Department(String departmentName) {
-        if (!isDepartmentNameValid(departmentName)) {
-            this.departmentId = null;
-            this.departmentName = null;
-        } else {
-            this.departmentId = String.format("D%02d", nextId);
-            nextId++;
-            this.departmentName = Util.toTitleCase(departmentName);
-        }
     }
 
     public void setDepartmentName(String departmentName) {
