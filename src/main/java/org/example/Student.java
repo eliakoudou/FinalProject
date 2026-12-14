@@ -30,7 +30,7 @@ public class Student {
     }
 
     /**
-     *  the student from a course
+     *  Checks if a student is in a course, then removes the student if there is one
      * @param course: The course
      * @return true if the student is in the course in order to remove, false if the student was not in the course to begin with
      */
