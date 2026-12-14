@@ -13,7 +13,7 @@ public class DepartmentTest {
     }
 
     @Test
-    void isDepartmentNameValid_invalidNameOnlyNumbers() {
+    void isDepartmentNameValid_onlyNumbers() {
         String input = "12343";
         Boolean expected = false;
         Boolean result = Department.isDepartmentNameValid(input);
@@ -22,11 +22,32 @@ public class DepartmentTest {
     }
 
     @Test
-    void isDepartmentNameValid_invalidNameLettersAndNumbers() {
+    void isDepartmentNameValid_lettersAndNumbers() {
         String input = "math12343";
         Boolean expected = false;
         Boolean result = Department.isDepartmentNameValid(input);
 
         Assertions.assertEquals(expected, result);
     }
+
+    @Test
+    void isDepartmentNameValid_emptyString() {
+        String input = "";
+        Boolean expected = false;
+        Boolean result = Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void isDepartmentNameValid_LettersAndNumbers() {
+        String input = null;
+        Boolean expected = false;
+        Boolean result = Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+
+
 }
