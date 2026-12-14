@@ -29,7 +29,21 @@ public class Student {
         return true;
     }
 
-    
+    /**
+     *  the student from a course
+     * @param course: The course
+     * @return true if the student is in the course in order to remove, false if the student was not in the course to begin with
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+        return true;
+    }
+
+
 
     public Student(String studentName,Gender gender, Address address, Department department) {
         this.address = address;
@@ -67,7 +81,6 @@ public class Student {
 
             result = result + courseInfo + "\n";
         }
-
         return result;
     }
 }
