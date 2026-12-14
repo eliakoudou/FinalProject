@@ -26,11 +26,14 @@ public class Department {
 
     /**
      * Checks if the department is valid or not
-     *
      * @param departmentName: The department name
      * @return true if the department is valid, false otherwise
      */
     public static boolean isDepartmentNameValid(String departmentName) {
+        if (departmentName == null || departmentName.isEmpty()) {
+            return false;
+        }
+
         for (int i = 0; i < departmentName.length(); i++) {
             char value = departmentName.charAt(i);
             if (!Character.isLetter(value) && !Character.isSpaceChar(value)) {
