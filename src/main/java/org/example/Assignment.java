@@ -48,6 +48,9 @@ public class Assignment {
         return (double) sum / count;
     }
 
+    /**
+     * Generates random scores for all students in an assignment
+     */
     public void generateRandomScore() {
         Random random = new Random();
 
