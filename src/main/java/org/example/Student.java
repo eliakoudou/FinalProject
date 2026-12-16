@@ -1,11 +1,15 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.Setter;
 import org.example.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
 @Getter
+@Setter
+@EqualsAndHashCode
 public class Student {
     private String studentId;
     private String studentName;
@@ -82,6 +86,7 @@ public class Student {
         }
         return result;
     }
+
 
 }
 
