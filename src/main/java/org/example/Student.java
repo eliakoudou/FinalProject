@@ -87,6 +87,11 @@ public class Student {
         return result;
     }
 
+    public void studentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
+    }
+}
+
 
 }
 
