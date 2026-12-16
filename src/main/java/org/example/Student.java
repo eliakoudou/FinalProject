@@ -55,11 +55,11 @@ public class Student {
     }
 
     /**
-     * Converts a course to a simple string with only the courseId, courseName, credits, and departmentName.
-     * @return a string simple string with only the courseId, courseName, credits, and departmentName.
+     * Converts a course to a simple string with only studentId, the studentName, and departmentName
+     * @return a string simple with only the studentId, the studentName, and departmentName
      */
     public String toSimplifiedString() {
-        return String.format("%s, %s, %.1f, %s", studentId, studentName, department == null ? "-" : department.getDepartmentName());
+        return String.format("%s, %s, %s", studentId, studentName, department == null ? "-" : department.getDepartmentName());
     }
 
     /**
@@ -82,5 +82,6 @@ public class Student {
         }
         return result;
     }
+
 }
 
