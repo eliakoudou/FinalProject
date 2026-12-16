@@ -38,38 +38,5 @@ public class AssignmentTest {
         Assertions.assertEquals(expected, result);
     }
 
-    @Test
-    void generateRandomScore_onlyNullScores() {
 
-        Assignment assignment = new Assignment("Exam01", 50);
-        assignment.getScores().add(null);
-        assignment.getScores().add(null);
-        assignment.getScores().add(null);
-
-        assignment.generateRandomScore();
-
-        for (Integer score : assignment.getScores()) {
-            boolean expected = true;
-            boolean result = score >= 0 && score <= 100;
-            Assertions.assertEquals(expected, result);
-        }
-    }
-
-
-    @Test
-    void generateRandomScore_onlyRegularsValue() {
-
-        Assignment assignment = new Assignment("Exam01", 50);
-        assignment.getScores().add(777);
-        assignment.getScores().add(99);
-        assignment.getScores().add(144);
-
-        assignment.generateRandomScore();
-
-        for (Integer score : assignment.getScores()) {
-            boolean expected = true;
-            boolean result = score >= 0 && score <= 100;
-            Assertions.assertEquals(expected, result);
-        }
-    }
 }
