@@ -173,5 +173,7 @@ public class Course {
         result += "Assignment weights valid: " + isAssignmentWeightValid();
         return result;
     }
-
+    public void setCourseName(String departmentName) {
+            this.courseName = Util.toTitleCase(departmentName);
+        }
 }
