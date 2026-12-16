@@ -6,16 +6,16 @@ import lombok.ToString;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 @Getter
 @ToString
 public class Assignment {
+    private static int nextId = 0;
     private String assignmentId;
     private String assignmentName;
     private double weight;
     @ToString.Exclude
     private List<Integer> scores;
-
-    private static int nextId = 0;
 
     public Assignment(String assignmentName, double weight) {
         this.assignmentName = assignmentName;
@@ -50,16 +50,19 @@ public class Assignment {
 
     public void generateRandomScore() {
         Random random = new Random();
-        int num = random.nextInt(0, 11);
-        int score = switch (num) {
-            case 0 -> random.nextInt(0, 60);
-            case 1, 2 -> random.nextInt(60, 70);
-            case 3, 4 -> random.nextInt(70, 80);
-            case 5, 6, 7, 8 -> random.nextInt(80, 90);
-            case 9, 10 -> random.nextInt(90, 101);
-            default -> -1;
 
-        };
+        for (int i = 0; i < scores.size(); i++) {
+            int num = random.nextInt(0, 11);
+            int score = switch (num) {
+                case 0 -> random.nextInt(0, 60);
+                case 1, 2 -> random.nextInt(60, 70);
+                case 3, 4 -> random.nextInt(70, 80);
+                case 5, 6, 7, 8 -> random.nextInt(80, 90);
+                case 9, 10 -> random.nextInt(90, 101);
+                default -> -1;
+
+            };
+            scores.set(i, score);
+        }
     }
 }
-

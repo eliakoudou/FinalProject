@@ -98,6 +98,7 @@ public class Course {
                 if (score == null) {
                     continue;
                 }
+
                 double weight = assignment.getWeight();
                 sum += score * weight / 100;
             }
@@ -153,6 +154,7 @@ public class Course {
 
     /**
      * Converts a course to a simple string with only the courseId, courseName, credits, and departmentName.
+     *
      * @return a string simple string with only the courseId, courseName, credits, and departmentName.
      */
     public String toSimplifiedString() {

@@ -38,6 +38,4 @@ public class UtilTest {
 
         Assertions.assertEquals(expected, result);
     }
-
-
 }

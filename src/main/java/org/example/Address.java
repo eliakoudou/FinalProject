@@ -18,6 +18,10 @@ public class Address {
     private Province province;
     private String postalCode;
 
+    public enum Province {
+        AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
+    }
+
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();
@@ -36,7 +40,6 @@ public class Address {
 
     /**
      * Checks if a postal code is valid or not
-     *
      * @param postalCode: the string of a postal code
      * @return true if a postal code is valid, false if it is not valid
      */
@@ -64,9 +67,5 @@ public class Address {
         if (isPostalCodeValid(postalCode)) {
             this.postalCode = postalCode.toUpperCase();
         }
-    }
-
-    public enum Province {
-        AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
     }
 }
