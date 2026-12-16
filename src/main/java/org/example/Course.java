@@ -49,6 +49,11 @@ public class Course {
         return Math.abs(sum - 100) < 0.001;
     }
 
+    /**
+     * Adds a student to the student list of the course
+     * @param student: The student to register
+     * @return true after registering the student , returns false if the student is already in the class
+     */
     public boolean registerStudent(Student student) {
         if (registeredStudents.contains(student)) {
             return false;
@@ -105,7 +110,6 @@ public class Course {
         return result;
     }
 
-
     /**
      * Generates random scores for each assignment and student, and calculates the final score for each student.
      */
@@ -150,13 +154,16 @@ public class Course {
 
     /**
      * Converts a course to a simple string with only the courseId, courseName, credits, and departmentName.
-     *
      * @return a string simple string with only the courseId, courseName, credits, and departmentName.
      */
     public String toSimplifiedString() {
         return String.format("%s, %s, %.1f, %s", courseId, courseName, credits, department == null ? "-" : department.getDepartmentName());
     }
 
+    /**
+     * Converts a course to a string that contains the courseId, the courseName, the credits, the departmentName the assignments and the registeredStudents's infos
+     * @return a course to a string that contains the courseId, the courseName, the credits, the departmentName the assignments and the registeredStudents's infos
+     */
     public String toString() {
         String result = "";
         result += toSimplifiedString() + "\n";
@@ -171,8 +178,10 @@ public class Course {
             result = result + registeredStudentInfo + "\n";
         }
         result += "Assignment weights valid: " + isAssignmentWeightValid();
+
         return result;
     }
+
     public void setCourseName(String departmentName) {
             this.courseName = Util.toTitleCase(departmentName);
         }
