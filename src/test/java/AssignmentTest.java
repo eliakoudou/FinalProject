@@ -55,5 +55,17 @@ public class AssignmentTest {
         }
 
 
+        Assignment assignment = new Assignment("Exam01", 50);
+        assignment.getScores().add(777);
+        assignment.getScores().add(99);
+        assignment.getScores().add(144);
+
+        assignment.generateRandomScore();
+
+        for (Integer score : assignment.getScores()) {
+            boolean expected = true;
+            boolean result = score >= 0 && score <= 100;
+            Assertions.assertEquals(expected, result);
+        }
     }
 }
