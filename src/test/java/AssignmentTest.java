@@ -53,7 +53,11 @@ public class AssignmentTest {
             boolean result = score >= 0 && score <= 100;
             Assertions.assertEquals(expected, result);
         }
+    }
 
+
+    @Test
+    void generateRandomScore_onlyRegularsValue() {
 
         Assignment assignment = new Assignment("Exam01", 50);
         assignment.getScores().add(777);

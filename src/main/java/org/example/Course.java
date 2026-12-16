@@ -3,10 +3,10 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 @Getter
 @Setter
@@ -14,8 +14,6 @@ import java.util.Random;
 
 public class Course {
     private static int nextId = 0;
-    int i = 0;
-
     private String courseId;
     private String courseName;
     private double credits;
@@ -24,8 +22,8 @@ public class Course {
     private List<Student> registeredStudents;
     private List<Integer> finalScores;
 
-    public Course(String courseName, double credits, Department department, String courseId) {
-        this.courseName = courseName;
+    public Course(String courseName, double credits, Department department) {
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
@@ -69,7 +67,7 @@ public class Course {
      * Adds a new assignment to the course
      *
      * @param assignmentName: the name of the assignment
-     * @param weight:         the weight of the assignment
+     * @param weight: the weight of the assignment
      * @return true, in all cases
      */
     public boolean addAssignment(String assignmentName, double weight) {
@@ -111,10 +109,7 @@ public class Course {
     /**
      * Generates random scores for each assignment and student, and calculates the final score for each student.
      */
-    void generateScores() {
-        Random random = new Random();
-        int sum = 0;
-        int count = 0;
+    public void generateScores() {
         for (Assignment assignment : assignments) {
             assignment.generateRandomScore();
         }
@@ -140,7 +135,8 @@ public class Course {
         for (int i = 0; i < registeredStudents.size(); i++) {
             System.out.printf("%-20s", registeredStudents.get(i).getStudentName());
             for (Assignment assignment : assignments) {
-                System.out.printf("%d", assignment.getScores().get(i));
+                Integer score = assignment.getScores().get(i);
+                System.out.printf("%15s", score == null ? "-" : score );
             }
             Integer finalScore = finalScores.get(i);
             System.out.printf("%15s%n", finalScore == null ? "-" : finalScore);
