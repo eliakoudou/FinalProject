@@ -88,7 +88,6 @@ public class Course {
 
     /**
      * Calculates the average of the weighted average score of a student
-     *
      * @return an int array of the averages
      */
     public int[] calcStudentsAverage() {

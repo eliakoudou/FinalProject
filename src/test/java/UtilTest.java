@@ -1,3 +1,6 @@
+import org.example.Course;
+import org.example.Department;
+import org.example.Student;
 import org.example.util.Util;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

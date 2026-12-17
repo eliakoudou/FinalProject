@@ -64,7 +64,7 @@ public class CourseTest {
     void registerCourse_sameCourseTwice() {
         Department dept = new Department("Arts");
         Course course = new Course("Films", 5, dept);
-        Student s1 = new Student("Tommy", Student.Gender.MALE,null,dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
 
         s1.registerCourse(course);
 
@@ -74,4 +74,43 @@ public class CourseTest {
         Assertions.assertEquals(expected, result);
     }
 
+    @Test
+    void calcStudentAvg_normalNumbers() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+        course.registerStudent(s1);
+
+        course.addAssignment("Exam1", 40);
+        course.addAssignment("Exam2", 60);
+
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+
+        int[] expected = {86};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
+
+    @Test
+    void calcStudentAvg_normalNumbersWithNull() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+        course.registerStudent(s1);
+        course.addAssignment("Exam1", 40);
+        course.addAssignment("Exam2", 60);
+
+
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, null);
+
+        int[] expected = {32};
+        int[] result = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(expected, result);
+    }
 }
