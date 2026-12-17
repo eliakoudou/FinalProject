@@ -34,5 +34,33 @@ public class StudentTest {
         Assertions.assertEquals(expected, result);
     }
 
+    @Test
+    void dropCourse_registeredStudent() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+
+        s1.registerCourse(course);
+
+        boolean expected = true;
+        boolean result = s1.dropCourse(course);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void dropCourse_notRegisteredStudent() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+
+
+        boolean expected = false;
+        boolean result = s1.dropCourse(course);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+
 
 }
