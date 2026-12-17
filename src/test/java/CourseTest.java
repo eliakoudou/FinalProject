@@ -45,7 +45,32 @@ public class CourseTest {
         Assertions.assertEquals(expectedSize, resultSize);
     }
 
+    @Test
+    void registerStudent_normalStudent() {
+        Department dept = new Department("science");
+        Course course = new Course("biology", 7, dept);
+        course.addAssignment("Exam2", 40);
+        Student s1 = new Student("Chloe", Student.Gender.FEMALE,null,dept);
 
+        boolean expected = true;
+        boolean result = course.registerStudent(s1);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void registerStudent_sameStudentTwice() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+
+        course.registerStudent(s1);
+
+        boolean expected = false;
+        boolean result = course.registerStudent(s1);
+
+        Assertions.assertEquals(expected, result);
+    }
 
     @Test
     void calcStudentAvg_normalNumbers() {
