@@ -111,4 +111,15 @@ public class CourseTest {
 
         Assertions.assertArrayEquals(expected, result);
     }
+    @Test
+    void toSimplifiedString() {
+        Department dept = new Department("Arts");
+        Course course = new Course("Films", 5, dept);
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+
+        String expected = course.getCourseId() + ", Films, 5.0, Arts";
+        String result = course.toSimplifiedString();
+
+        Assertions.assertEquals(expected, result);
+    }
 }

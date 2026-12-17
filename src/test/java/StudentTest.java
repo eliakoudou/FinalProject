@@ -54,13 +54,22 @@ public class StudentTest {
         Course course = new Course("Films", 5, dept);
         Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
 
-
         boolean expected = false;
         boolean result = s1.dropCourse(course);
 
         Assertions.assertEquals(expected, result);
     }
 
+    @Test
+    void toSimplifiedString_normalStudent() {
+        Department dept = new Department("Arts");
+        Student s1 = new Student("Tommy", Student.Gender.MALE, null, dept);
+
+        String expected = "S000002, Tommy, Arts";
+        String result = s1.toSimplifiedString();
+
+        Assertions.assertEquals(expected, result);
+    }
 
 
 }
